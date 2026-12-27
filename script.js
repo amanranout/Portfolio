@@ -320,8 +320,9 @@ if (aboutSection) {
 // ========================================
 
 const nameInput = document.getElementById('name');
+const mobileInput = document.getElementById('mobile');
 const emailInput = document.getElementById('email');
-const subjectInput = document.getElementById('subject');
+const serviceInput = document.getElementById('service');
 const messageInput = document.getElementById('message');
 
 // Email validation regex
@@ -347,6 +348,12 @@ function validateForm() {
         isValid = false;
     }
 
+    // Validate mobile number
+    if (mobileInput.value.trim() === '') {
+        showError(mobileInput, 'mobileError', 'Please enter your mobile number');
+        isValid = false;
+    }
+
     // Validate email
     if (emailInput.value.trim() === '') {
         showError(emailInput, 'emailError', 'Please enter your email');
@@ -356,9 +363,9 @@ function validateForm() {
         isValid = false;
     }
 
-    // Validate subject
-    if (subjectInput.value.trim() === '') {
-        showError(subjectInput, 'subjectError', 'Please enter a subject');
+    // Validate service
+    if (serviceInput.value === '') {
+        showError(serviceInput, 'serviceError', 'Please select a service');
         isValid = false;
     }
 
@@ -446,10 +453,10 @@ emailInput.addEventListener('blur', () => {
     }
 });
 
-subjectInput.addEventListener('blur', () => {
-    if (subjectInput.value.trim() !== '') {
-        subjectInput.classList.remove('error');
-        document.getElementById('subjectError').classList.remove('show');
+serviceInput.addEventListener('change', () => {
+    if (serviceInput.value !== '') {
+        serviceInput.classList.remove('error');
+        document.getElementById('serviceError').classList.remove('show');
     }
 });
 

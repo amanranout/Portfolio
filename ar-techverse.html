@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR TechVerse - Digital Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --ink:#ecfeff; --navy:#07141b; --blue:#14b8a6; --coral:#f59e0b; --mint:#14b8a6; --paper:#07141b; --muted:#b5c3d1; }
+        * { box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { margin:0; font-family:"DM Sans",sans-serif; color:var(--ink); background:linear-gradient(135deg,#07141b 0%,#0b1b28 22%,#112d39 48%,#110f1d 70%,#07141b 100%); background-attachment:fixed; }
+        body:before { content:""; position:fixed; inset:0; pointer-events:none; background:radial-gradient(circle at 20% 50%,rgba(168,85,247,.15),transparent 50%),radial-gradient(circle at 80% 80%,rgba(236,72,153,.1),transparent 50%),radial-gradient(circle at 40% 20%,rgba(6,182,212,.08),transparent 50%); }
+        a { color:inherit; text-decoration:none; }
+        h1,h2,h3 { font-family:"Sora",sans-serif; }
+        .topbar { height:78px; display:flex; align-items:center; justify-content:space-between; padding:0 5%; background:rgba(7,20,27,.88); color:var(--ink); border-bottom:1px solid rgba(255,255,255,.08); position:sticky; top:0; z-index:20; backdrop-filter:blur(14px); }
+        .brand { display:flex; align-items:center; gap:12px; }
+        .brand img { width:48px; height:48px; border-radius:50%; object-fit:cover; }
+        .brand strong { font:700 20px "Sora"; }
+        .back-link { border:1px solid rgba(255,255,255,.18); padding:10px 15px; border-radius:999px; font-size:14px; }
+        .hero { min-height:650px; display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:55px; padding:70px 7%; background:transparent; color:var(--ink); overflow:hidden; }
+        .eyebrow { color:var(--blue); font-weight:800; letter-spacing:.16em; text-transform:uppercase; font-size:13px; }
+        h1 { font-size:clamp(48px,6vw,88px); line-height:.94; letter-spacing:-4px; margin:18px 0 22px; }
+        .hero-copy p { max-width:690px; color:var(--muted); font-size:19px; line-height:1.7; }
+        .tagline { color:var(--coral)!important; font-weight:800; }
+        .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+        .btn { display:inline-flex; align-items:center; gap:9px; padding:14px 20px; border-radius:6px; font-weight:800; }
+        .btn-primary { background:var(--blue); color:#06201e; }
+        .btn-outline { border:1px solid rgba(255,255,255,.22); }
+        .hero-mark { justify-self:center; position:relative; }
+        .hero-mark:before { content:""; position:absolute; inset:-25px; border:2px dashed rgba(47,117,255,.35); border-radius:50%; }
+        .hero-mark img { width:min(420px,38vw); aspect-ratio:1; border-radius:50%; object-fit:cover; box-shadow:0 30px 90px rgba(11,29,54,.22); }
+        section { padding:88px 7%; }
+        .section-head { max-width:760px; margin-bottom:38px; }
+        .section-head h2 { font-size:clamp(38px,5vw,58px); line-height:1.02; margin:12px 0 16px; }
+        .section-head p { color:var(--muted); line-height:1.7; }
+        .offer { margin:20px 7%; padding:28px 34px; background:rgba(245,158,11,.16); border:1px solid rgba(245,158,11,.4); border-radius:8px; color:white; }
+        .offer-wrap { max-width:1050px; margin:auto; display:grid; grid-template-columns:170px 1fr; align-items:center; gap:32px; }
+        .offer-badge { text-align:center; background:var(--coral); border:5px solid rgba(255,255,255,.22); border-radius:50%; width:155px; aspect-ratio:1; display:grid; place-items:center; margin:auto; }
+        .offer-badge strong { display:block; font:800 48px/.8 "Sora"; }
+        .offer h2 { font-size:clamp(28px,4vw,46px); line-height:.95; margin:8px 0 10px; }
+        .offer ul { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px 18px; }
+        .offer li { display:flex; align-items:center; gap:8px; margin:4px 0; font-weight:700; font-size:14px; }
+        .services { background:rgba(255,255,255,.025); }
+        .price-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+        .price-card { border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:28px; background:rgba(13,31,42,.92); }
+        .price-card.featured { background:#102845; color:white; transform:translateY(-12px); }
+        .price-icon { width:52px; height:52px; display:grid; place-items:center; background:#edf3ff; color:var(--blue); border-radius:6px; font-size:21px; }
+        .price-card.featured .price-icon { background:rgba(70,214,189,.16); color:var(--mint); }
+        .price-card h3 { font-size:25px; margin:22px 0 6px; }
+        .price { color:var(--blue); font:800 30px "Sora"; margin:16px 0; }
+        .featured .price { color:var(--mint); }
+        .price-card ul { margin:20px 0 0; padding-left:18px; color:var(--muted); line-height:1.9; }
+        .featured ul { color:#d4deec; }
+        .nsp { background:rgba(20,184,166,.055); }
+        .nsp-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+        .nsp-card { background:rgba(13,31,42,.92); border-top:5px solid var(--blue); padding:30px; border-radius:8px; }
+        .nsp-brand { display:flex; align-items:center; gap:18px; }
+        .nsp-brand img { width:170px; max-width:32%; object-fit:contain; }
+        .nsp-card h3 { margin:0 0 8px; }
+        .nsp-issues { margin-top:22px; padding:28px; background:rgba(13,31,42,.92); border:1px solid rgba(255,255,255,.12); border-left:5px solid #14b8a6; border-radius:8px; }
+        .nsp-issues h3 { margin:0 0 18px; color:#46d6bd; }
+        .nsp-issues-list { display:grid; grid-template-columns:repeat(2,1fr); gap:12px 28px; margin:0; padding:0; list-style:none; }
+        .nsp-issues-list li { display:flex; gap:10px; color:#d3deec; line-height:1.55; }
+        .nsp-issues-list i { color:#46d6bd; margin-top:5px; }
+        .nsp-price { font:800 38px "Sora"; color:var(--blue); }
+        .projects { background:var(--navy); color:white; }
+        .projects .section-head p { color:#bac7d8; }
+        .domain-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+        .domain { border:1px solid #36506f; background:#102845; padding:24px; border-radius:8px; }
+        .domain h3 { color:var(--mint); }
+        .domain ul { color:#d3deec; line-height:2; padding-left:18px; }
+        .project-from { margin-top:28px; font:800 clamp(28px,4vw,48px) "Sora"; color:var(--mint); }
+        .trust { background:rgba(255,255,255,.025); }
+        .trust-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+        .benefit { min-height:120px; display:flex; justify-content:center; align-items:center; text-align:center; flex-direction:column; background:rgba(13,31,42,.92); border:1px solid rgba(255,255,255,.1); border-radius:8px; padding:18px; font-weight:700; }
+        .benefit i { color:var(--blue); font-size:23px; margin-bottom:8px; }
+        .contact-band { background:rgba(7,20,27,.72); color:white; text-align:left; }
+        .founder-panel { max-width:1100px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; border:1px solid rgba(255,255,255,.12); background:rgba(13,31,42,.92); border-radius:8px; padding:38px; box-shadow:0 24px 70px rgba(0,0,0,.25); }
+        .founder-panel .eyebrow { color:#14b8a6; }
+        .contact-band h2 { font-size:clamp(38px,5vw,62px); line-height:1; margin:12px 0 14px; }
+        .founder-role { color:#d4deec; font-size:18px; }
+        .founder-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+        .founder-stat:last-child { grid-column:1 / -1; }
+        .founder-stat { border:1px solid rgba(20,184,166,.35); background:rgba(20,184,166,.08); border-radius:8px; padding:22px 16px; text-align:center; }
+        .founder-stat strong { display:block; color:#46d6bd; font:800 38px "Sora"; }
+        .founder-stat span { color:#d4deec; font-size:14px; }
+        .contact-grid { display:flex; justify-content:flex-start; flex-wrap:wrap; gap:10px; margin-top:22px; }
+        .contact-pill { background:rgba(255,255,255,.95); color:var(--navy); border-radius:6px; padding:12px 14px; font-weight:800; font-size:14px; }
+        footer { background:#07162a; color:#9dacbf; text-align:center; padding:24px; }
+        .admissions-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+        .project-pricing { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:28px; }
+        @media (max-width:980px) { .hero,.offer-wrap { grid-template-columns:1fr; text-align:center; } .hero-copy p { margin-inline:auto; } .hero-actions { justify-content:center; } .hero-mark img { width:min(360px,70vw); } .price-grid { grid-template-columns:repeat(2,1fr); } .domain-grid { grid-template-columns:repeat(2,1fr); } .trust-grid { grid-template-columns:repeat(3,1fr); } }
+        @media (max-width:980px) { .founder-panel { grid-template-columns:1fr; } }
+        @media (max-width:620px) {
+            .admissions-grid,.project-pricing { grid-template-columns:1fr; }
+            .founder-panel { grid-template-columns:1fr; padding:26px 20px; }
+            .founder-stats { grid-template-columns:repeat(2,1fr); }
+            .topbar { height:68px; padding:0 16px; }
+            .brand strong { font-size:15px; }
+            .brand img { width:40px; height:40px; }
+            .back-link { font-size:11px; padding:8px 10px; }
+            .hero { grid-template-columns:1fr; padding:55px 22px; gap:45px; text-align:center; }
+            .hero-copy p { margin-inline:auto; }
+            .hero-actions { justify-content:center; }
+            h1 { letter-spacing:-2px; }
+            section { padding:70px 22px; }
+            .offer { margin:12px 16px; padding:24px 18px; }
+            .offer-wrap { grid-template-columns:1fr; gap:18px; text-align:center; }
+            .offer-badge { width:125px; }
+            .offer-badge strong { font-size:42px; }
+            .offer ul { justify-content:center; }
+            .price-grid,.nsp-grid,.domain-grid,.trust-grid { grid-template-columns:1fr; }
+            .nsp-brand { flex-direction:column; text-align:center; }
+            .nsp-brand img { max-width:220px; width:70%; }
+            .nsp-issues-list { grid-template-columns:1fr; }
+            .price-card.featured { transform:none; }
+            .hero-mark:before { inset:-18px; }
+            .contact-grid { justify-content:center; }
+            .contact-pill { max-width:100%; overflow-wrap:anywhere; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="ar-techverse.html" aria-label="AR TechVerse home">
+            <img src="AR TechVerse.jpg" alt="AR TechVerse logo">
+            <strong>AR TechVerse</strong>
+        </a>
+        <a class="back-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Portfolio</a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow">Learn • Build • Innovate</div>
+                <h1>AR TechVerse</h1>
+                <p class="tagline">Your Growth | Our Mission</p>
+                <p>One Stop Solution for Your Academic &amp; Tech Needs.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#services">Explore Services <i class="fa-solid fa-arrow-down"></i></a>
+                    <a class="btn btn-outline" href="#contact"><i class="fa-solid fa-phone"></i> Contact Us</a>
+                </div>
+            </div>
+            <div class="hero-mark"><img src="AR TechVerse.jpg" alt="AR TechVerse brand logo"></div>
+        </section>
+
+        <section class="offer" id="offer">
+            <div class="offer-wrap">
+                <div class="offer-badge"><div><small>EXCLUSIVE OFFER</small><strong>10%</strong><small>OFF</small></div></div>
+                <div>
+                    <div class="eyebrow" style="color:white">Limited community reward</div>
+                    <h2>Follow. Subscribe. Save.</h2>
+                    <p style="font-size:18px">Follow AR TechVerse, subscribe to the YouTube channel and unlock 10% OFF on every service.</p>
+                    <ul>
+                        <li><i class="fa-brands fa-instagram"></i> Follow AR TechVerse</li>
+                        <li><i class="fa-brands fa-youtube"></i> Subscribe to the channel</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Show proof and receive 10% OFF</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="services">
+            <div class="section-head">
+                <div class="eyebrow" style="color:#1769ff">Academic support</div>
+                <h2>Professional work. Student-friendly prices.</h2>
+                <p>Creative academic documents delivered with structure, clarity and on-time support.</p>
+            </div>
+            <div class="price-grid">
+                <article class="price-card">
+                    <div class="price-icon"><i class="fa-solid fa-file-powerpoint"></i></div>
+                    <h3>PPT</h3><div class="price">₹30 / page</div>
+                    <ul><li>Professional &amp; creative design</li><li>Well-structured content</li><li>On-time delivery</li><li>100% satisfaction</li></ul>
+                </article>
+                <article class="price-card featured">
+                    <div class="price-icon"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3>Report / Synopsis / Assignment</h3><div class="price">₹15 / page</div>
+                    <ul><li>Academic &amp; project reports</li><li>Plagiarism-free work</li><li>Well-researched &amp; structured</li><li>On-time delivery</li></ul>
+                </article>
+                <article class="price-card">
+                    <div class="price-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3>Other Academic Support</h3><div class="price">Affordable</div>
+                    <ul><li>Project documentation</li><li>Content organization</li><li>Revision support</li><li>Student-friendly guidance</li></ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="nsp" id="nsp">
+            <div class="section-head">
+                <div class="eyebrow" style="color:#1769ff">National Scholarship Portal</div>
+                <h2>Scholarship application support.</h2>
+                <p>Full process support for NSP registration and renewal.</p>
+            </div>
+            <div class="nsp-brand" style="margin-bottom:24px"><img src="NSP logo.png" alt="National Scholarship Portal logo"><p>Official scholarship process guidance and application support.</p></div>
+            <div class="nsp-grid">
+                <article class="nsp-card"><h3>New Registration</h3><div class="nsp-price">₹500</div><p>Complete support for new NSP registration.</p></article>
+                <article class="nsp-card"><h3>Renewal Application</h3><div class="nsp-price">₹250</div><p>Fast, reliable assistance for NSP renewal.</p></article>
+            </div>
+            <div class="nsp-issues">
+                <h3>All Types of NSP Issues - We Help Solve</h3>
+                <ul class="nsp-issues-list">
+                    <li><i class="fa-solid fa-circle-check"></i><span>New registration &amp; renewal application assistance</span></li>
+                    <li><i class="fa-solid fa-circle-check"></i><span>Login, password &amp; account recovery support</span></li>
+                    <li><i class="fa-solid fa-circle-check"></i><span>OTR / application form filling support</span></li>
+                    <li><i class="fa-solid fa-circle-check"></i><span>Document upload &amp; mismatch correction guidance</span></li>
+                    <li><i class="fa-solid fa-circle-check"></i><span>Aadhaar, KYC &amp; bank account issue guidance</span></li>
+                    <li><i class="fa-solid fa-circle-check"></i><span>Institute/institute-verification related support</span></li>
+                    <li><i class="fa-solid fa-circle-check"></i><span>Application status, rejection &amp; pending correction support</span></li>
+                    <li><i class="fa-solid fa-circle-check"></i><span>Scholarship payment-status &amp; PFMS-related guidance</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="admissions" id="admissions" style="background:rgba(255,255,255,.025)">
+            <div class="section-head"><div class="eyebrow">UG / PG Admissions</div><h2>Build your future with the right guidance.</h2><p>Admission support for undergraduate and postgraduate courses with scholarship and career planning assistance.</p></div>
+            <div class="admissions-grid">
+                <article style="border:1px solid rgba(255,255,255,.12);background:rgba(13,31,42,.92);border-radius:8px;padding:28px"><i class="fa-solid fa-user-graduate" style="font-size:28px;color:#14b8a6"></i><h3>UG Admissions</h3><p style="color:#b5c3d1">Course selection, application support and college guidance for undergraduate students.</p></article>
+                <article style="border:1px solid rgba(255,255,255,.12);background:rgba(13,31,42,.92);border-radius:8px;padding:28px"><i class="fa-solid fa-building-columns" style="font-size:28px;color:#14b8a6"></i><h3>PG Admissions</h3><p style="color:#b5c3d1">Postgraduate admission guidance, documentation support and next-step planning.</p></article>
+                <article style="border:1px solid #ded8ca;border-radius:8px;padding:28px;background:#0b1d36;color:white"><i class="fa-solid fa-compass" style="font-size:28px;color:#46d6bd"></i><h3>Career Guidance</h3><p style="color:#d3deec">Career path planning, course-to-role guidance, profile direction and practical next steps.</p></article>
+            </div>
+            <div style="margin-top:22px;padding:24px;border-radius:8px;background:#ff6b4a;color:white;text-align:center"><strong style="font-size:clamp(26px,4vw,44px)">100% Scholarship Guidance</strong><p style="margin:8px 0 0">Explore available scholarship opportunities and complete application support.</p></div>
+        </section>
+
+        <section class="projects" id="projects">
+            <div class="section-head">
+                <div class="eyebrow">Projects</div>
+                <h2>Computer Science projects across domains.</h2>
+                <p>Choose a domain or tell us your idea. We help bring it to life.</p>
+            </div>
+            <div class="domain-grid">
+                <article class="domain"><h3>Web Development</h3><ul><li>Web Development</li><li>Full Stack</li></ul></article>
+                <article class="domain"><h3>Artificial Intelligence</h3><ul><li>AI / ML</li><li>Data Science</li><li>Data Analytics</li><li>Power BI</li></ul></article>
+                <article class="domain"><h3>Programming &amp; Digital</h3><ul><li>C++</li><li>Python Projects</li><li>Digital Marketing</li><li>SEO</li></ul></article>
+            </div>
+            <div class="project-pricing">
+                <div style="border:1px solid #46d6bd;padding:24px;border-radius:8px;background:#102845"><span style="color:#bac7d8">Computer Science Projects</span><div class="project-from" style="margin-top:8px">Starting ₹499/-</div></div>
+                <div style="border:1px solid #46d6bd;padding:24px;border-radius:8px;background:#102845"><span style="color:#bac7d8">Professional Portfolio</span><div style="font:800 clamp(28px,4vw,48px) 'Sora';color:#46d6bd;margin-top:8px">Starting ₹449/-</div></div>
+            </div>
+        </section>
+
+        <section class="trust">
+            <div class="section-head">
+                <div class="eyebrow" style="color:#1769ff">Why AR TechVerse</div>
+                <h2>Service you can rely on.</h2>
+            </div>
+            <div class="trust-grid">
+                <div class="benefit"><i class="fa-solid fa-award"></i><span>Quality Work</span></div>
+                <div class="benefit"><i class="fa-solid fa-wallet"></i><span>Affordable Price</span></div>
+                <div class="benefit"><i class="fa-solid fa-clock"></i><span>On-Time Delivery</span></div>
+                <div class="benefit"><i class="fa-solid fa-user-graduate"></i><span>Student Friendly</span></div>
+                <div class="benefit"><i class="fa-solid fa-headset"></i><span>100% Support</span></div>
+            </div>
+        </section>
+
+        <section class="contact-band" id="contact">
+            <div class="founder-panel">
+                <div>
+                    <div class="eyebrow">Founder &amp; Service Provider</div>
+                    <h2>Er. Aman Kumar Ranout</h2>
+                    <p class="founder-role">Data Scientist • AR TechVerse</p>
+                    <p style="color:#b5c3d1;max-width:560px">Your Success is Our Priority. Practical academic, technology and career support for students and businesses.</p>
+                    <div class="contact-grid">
+                        <a class="contact-pill" href="mailto:amanranout53@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+                        <a class="contact-pill" href="tel:+916230493580"><i class="fa-solid fa-phone"></i> 6230493580</a>
+                        <a class="contact-pill" href="https://amanranout.vercel.app/" target="_blank"><i class="fa-solid fa-globe"></i> Website</a>
+                    </div>
+                    <div class="contact-grid" aria-label="Social links">
+                        <a class="contact-pill" href="https://www.instagram.com/ar.techverse/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                        <a class="contact-pill" href="https://www.facebook.com/profile.php?id=61597206256928" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                        <a class="contact-pill" href="https://youtube.com/@ar_techverse?si=9YhAgKqbkHPE0DuL" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> YouTube</a>
+                    </div>
+                </div>
+                <div class="founder-stats">
+                    <div class="founder-stat"><strong>4+</strong><span>Universities</span></div>
+                    <div class="founder-stat"><strong>5+</strong><span>Institutions</span></div>
+                    <div class="founder-stat"><strong>3+</strong><span>Schools</span></div>
+                    <div class="founder-stat"><strong>3+</strong><span>Years Experience</span></div>
+                    <div class="founder-stat"><strong>200+</strong><span>Students Connected</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>&copy; 2026 AR TechVerse. Technology with purpose.</footer>
+</body>
+</html>

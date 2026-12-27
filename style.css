@@ -230,6 +230,9 @@ section {
 }
 
 .nav-logo a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 28px;
     font-weight: 800;
     color: var(--text-light);
@@ -243,9 +246,32 @@ section {
     letter-spacing: -0.5px;
 }
 
-.nav-logo a span {
-    color: var(--accent-color);
+.nav-logo-image {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    -webkit-text-fill-color: initial;
+}
+
+.nav-logo-text {
     animation: glow 2s ease-in-out infinite;
+}
+
+.ar-techverse-link {
+    color: #67e8f9 !important;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-ar-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 0 0 auto;
 }
 
 @keyframes glow {
@@ -260,8 +286,10 @@ section {
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 50px;
+    gap: 24px;
     align-items: center;
+    justify-content: center;
+    flex: 1;
 }
 
 .nav-link {
@@ -436,6 +464,60 @@ body {
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
+    align-items: center;
+}
+
+.hero-ar-techverse {
+    flex-basis: 100%;
+    width: min(420px, 100%);
+    display: grid;
+    grid-template-columns: 58px 1fr 20px;
+    align-items: center;
+    gap: 13px;
+    margin-top: 8px;
+    padding: 10px 16px 10px 10px;
+    border: 1px solid rgba(20, 184, 166, 0.42);
+    border-radius: 8px;
+    background: rgba(7, 20, 27, 0.78);
+    color: var(--text-light);
+    text-decoration: none;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(12px);
+    transition: var(--transition);
+}
+
+.hero-ar-techverse:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-color);
+    box-shadow: 0 22px 55px rgba(20, 184, 166, 0.18);
+}
+
+.hero-ar-logo {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.hero-ar-techverse span {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.hero-ar-techverse small {
+    color: var(--primary-color);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+.hero-ar-techverse > i {
+    color: var(--primary-color);
 }
 
 .btn {
@@ -2041,6 +2123,17 @@ textarea.form-input {
 
     .hero-buttons {
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-ar-techverse {
+        width: 100%;
+        grid-template-columns: 52px 1fr 16px;
+    }
+
+    .hero-ar-logo {
+        width: 52px;
+        height: 52px;
     }
 
     .btn {

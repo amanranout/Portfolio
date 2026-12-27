@@ -25,9 +25,6 @@
     <!-- Navigation Bar -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <div class="nav-logo">
-                <a href="#home">Aman Kumar<span>.</span></a>
-            </div>
             <ul class="nav-menu" id="navMenu">
                 <li class="nav-item">
                     <a href="#home" class="nav-link active">Home</a>
@@ -52,6 +49,12 @@
                 </li>
                 <li class="nav-item">
                     <a href="#contact" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item ar-techverse-nav-item">
+                    <a href="ar-techverse.html" class="nav-link ar-techverse-link">
+                        <img src="AR TechVerse.jpg" alt="" class="nav-ar-logo">
+                        <span>Go to AR TechVerse</span>
+                    </a>
                 </li>
             </ul>
             <div class="hamburger" id="hamburger">
@@ -80,6 +83,14 @@
                         <!-- Resume Details here -->
                         <i class="fas fa-download"></i> Download Resume
                     </button>
+                    <a href="ar-techverse.html" class="hero-ar-techverse" aria-label="Go to AR TechVerse">
+                        <img src="AR TechVerse.jpg" alt="AR TechVerse logo" class="hero-ar-logo">
+                        <span>
+                            <small>Explore</small>
+                            Go to AR TechVerse
+                        </span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
             <div class="hero-image">
@@ -863,59 +874,44 @@
             <div class="contact-content">
                 <div class="contact-form-container">
                     <form id="contactForm" class="contact-form" action="https://formsubmit.co/ajax/amanranout53@gmail.com" method="POST">
-                        <input type="hidden" name="_subject" value="New portfolio query">
+                        <input type="hidden" name="_subject" value="New AR TechVerse business inquiry">
                         <input type="hidden" name="_captcha" value="false">
                         <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off">
                         <div class="form-group">
-                            <input 
-                                type="text" 
-                                id="name"
-                                name="name"
-                                placeholder="Your Name" 
-                                required 
-                                class="form-input"
-                            >
+                            <input type="text" id="name" name="business_name" placeholder="Business / Client Name" required class="form-input">
                             <span class="error-message" id="nameError"></span>
                         </div>
 
                         <div class="form-group">
-                            <input 
-                                type="email" 
-                                id="email"
-                                name="email"
-                                placeholder="Your Email" 
-                                required 
-                                class="form-input"
-                            >
+                            <input type="tel" id="mobile" name="mobile_number" placeholder="Mobile Number" required class="form-input">
+                            <span class="error-message" id="mobileError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Email Address" required class="form-input">
                             <span class="error-message" id="emailError"></span>
                         </div>
 
                         <div class="form-group">
-                            <input 
-                                type="text" 
-                                id="subject"
-                                name="subject"
-                                placeholder="Subject" 
-                                required 
-                                class="form-input"
-                            >
-                            <span class="error-message" id="subjectError"></span>
+                            <select id="service" name="service" required class="form-input">
+                                <option value="" disabled selected>Which service do you want?</option>
+                                <option value="Website Development">Website Development</option>
+                                <option value="Web Application">Web Application</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Digital Marketing">Digital Marketing</option>
+                                <option value="Tech Consultation">Tech Consultation</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="error-message" id="serviceError"></span>
                         </div>
 
                         <div class="form-group">
-                            <textarea 
-                                id="message"
-                                name="message"
-                                placeholder="Your Message" 
-                                rows="5" 
-                                required 
-                                class="form-input"
-                            ></textarea>
+                            <textarea id="message" name="message" placeholder="Tell us about your project or requirements" rows="5" required class="form-input"></textarea>
                             <span class="error-message" id="messageError"></span>
                         </div>
 
                         <button type="submit" class="btn btn-primary btn-submit">
-                            <i class="fas fa-paper-plane"></i> Send Message
+                            <i class="fas fa-paper-plane"></i> Send Inquiry
                         </button>
                     </form>
 
@@ -968,8 +964,14 @@
                             <a href="https://github.com/amanranout" target="_blank" class="social-icon" title="GitHub">
                                 <i class="fab fa-github"></i>
                             </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon" title="Instagram">
+                            <a href="https://www.instagram.com/ar.techverse/" target="_blank" class="social-icon" title="Instagram">
                                 <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/profile.php?id=61597206256928" target="_blank" class="social-icon" title="Facebook">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://youtube.com/@ar_techverse?si=9YhAgKqbkHPE0DuL" target="_blank" class="social-icon" title="YouTube">
+                                <i class="fab fa-youtube"></i>
                             </a>
                         </div>
                     </div>
