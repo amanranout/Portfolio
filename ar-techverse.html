@@ -16,23 +16,49 @@
         body:before { content:""; position:fixed; inset:0; pointer-events:none; background:radial-gradient(circle at 20% 50%,rgba(168,85,247,.15),transparent 50%),radial-gradient(circle at 80% 80%,rgba(236,72,153,.1),transparent 50%),radial-gradient(circle at 40% 20%,rgba(6,182,212,.08),transparent 50%); }
         a { color:inherit; text-decoration:none; }
         h1,h2,h3 { font-family:"Sora",sans-serif; }
-        .topbar { height:78px; display:flex; align-items:center; justify-content:space-between; padding:0 5%; background:rgba(7,20,27,.88); color:var(--ink); border-bottom:1px solid rgba(255,255,255,.08); position:sticky; top:0; z-index:20; backdrop-filter:blur(14px); }
+        .topbar { height:78px; display:grid; grid-template-columns:minmax(210px,1fr) auto; align-items:center; gap:18px; padding:0 5%; background:rgba(7,20,27,.94); color:var(--ink); border-bottom:1px solid rgba(255,255,255,.08); position:sticky; top:0; z-index:20; backdrop-filter:blur(14px); }
         .brand { display:flex; align-items:center; gap:12px; }
         .brand img { width:48px; height:48px; border-radius:50%; object-fit:cover; }
         .brand strong { font:700 20px "Sora"; }
-        .back-link { border:1px solid rgba(255,255,255,.18); padding:10px 15px; border-radius:999px; font-size:14px; }
         .hero { min-height:650px; display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:55px; padding:70px 7%; background:transparent; color:var(--ink); overflow:hidden; }
         .eyebrow { color:var(--blue); font-weight:800; letter-spacing:.16em; text-transform:uppercase; font-size:13px; }
         h1 { font-size:clamp(48px,6vw,88px); line-height:.94; letter-spacing:-4px; margin:18px 0 22px; }
         .hero-copy p { max-width:690px; color:var(--muted); font-size:19px; line-height:1.7; }
         .tagline { color:var(--coral)!important; font-weight:800; }
         .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+        .hero-highlights { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+        .hero-highlight { display:inline-flex; align-items:center; gap:8px; padding:9px 13px; border:1px solid rgba(103,232,249,.28); border-radius:999px; background:rgba(103,232,249,.08); color:#dffcff; font-size:13px; font-weight:800; }
+        .hero-highlight i { color:#67e8f9; }
+        .hero-highlight strong { color:#f59e0b; }
+        .live-demo-card { display:flex; align-items:center; gap:12px; min-width:min(360px,100%); max-width:460px; padding:11px 14px; border:1px solid rgba(103,232,249,.32); border-radius:12px; background:linear-gradient(120deg,rgba(103,232,249,.12),rgba(20,184,166,.05)); box-shadow:0 12px 35px rgba(0,0,0,.22); }
+        .live-demo-avatar { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; flex:0 0 auto; background:#67e8f9; color:#07141b; font:800 13px "Sora"; }
+        .live-demo-copy { min-width:0; }
+        .live-demo-status { display:flex; align-items:center; gap:6px; color:#67e8f9; font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+        .live-demo-status:before { content:""; width:7px; height:7px; border-radius:50%; background:#46d6bd; box-shadow:0 0 0 4px rgba(70,214,189,.12),0 0 12px #46d6bd; animation:livePulse 1.8s ease-out infinite; }
+        .live-demo-text { margin-top:3px; color:#dffcff; font-size:13px; line-height:1.35; white-space:normal; }
+        .live-demo-text strong { color:#f59e0b; }
+        @keyframes livePulse { 50% { box-shadow:0 0 0 7px rgba(70,214,189,0),0 0 16px #46d6bd; } }
         .btn { display:inline-flex; align-items:center; gap:9px; padding:14px 20px; border-radius:6px; font-weight:800; }
         .btn-primary { background:var(--blue); color:#06201e; }
         .btn-outline { border:1px solid rgba(255,255,255,.22); }
         .hero-mark { justify-self:center; position:relative; }
         .hero-mark:before { content:""; position:absolute; inset:-25px; border:2px dashed rgba(47,117,255,.35); border-radius:50%; }
         .hero-mark img { width:min(420px,38vw); aspect-ratio:1; border-radius:50%; object-fit:cover; box-shadow:0 30px 90px rgba(11,29,54,.22); }
+        .services-ticker { overflow:hidden; border-top:1px solid rgba(103,232,249,.22); border-bottom:1px solid rgba(103,232,249,.22); background:#07141b; color:#ffffff; box-shadow:0 10px 35px rgba(6,182,212,.08); }
+        .services-ticker-track { display:flex; width:max-content; animation:servicesTicker 28s linear infinite; }
+        .services-ticker-group { display:flex; align-items:center; flex-shrink:0; }
+        .ticker-item { display:inline-flex; align-items:center; gap:12px; padding:16px 28px; white-space:nowrap; color:#f4ffff; font:800 14px "Sora"; letter-spacing:.12em; text-transform:uppercase; }
+        .ticker-item i { font-size:13px; color:#67e8f9; filter:drop-shadow(0 0 6px rgba(103,232,249,.45)); }
+        .ticker-separator { color:#14b8a6; font-size:13px; opacity:.9; text-shadow:0 0 10px rgba(20,184,166,.45); }
+        .services-ticker-track { gap:8px; }
+        .services-ticker-group { gap:5px; }
+        .services-ticker:hover .services-ticker-track { animation-play-state:paused; }
+        @keyframes servicesTicker { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+        .quick-nav { display:flex; justify-content:flex-end; align-items:center; gap:10mm; }
+        .quick-nav a { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:38px; padding:8px 14px; border:1px solid rgba(103,232,249,.16); border-radius:999px; color:#dffcff; background:rgba(255,255,255,.025); font-size:13px; font-weight:700; letter-spacing:.01em; transition:.2s ease; white-space:nowrap; }
+        .quick-nav a i { display:inline-block; color:#67e8f9; font-size:12px; }
+        .quick-nav a:hover i,.quick-nav a:focus-visible i { color:#07141b; }
+        .quick-nav a:hover,.quick-nav a:focus-visible { color:#07141b; background:#67e8f9; border-color:#67e8f9; transform:translateY(-2px); box-shadow:0 8px 22px rgba(103,232,249,.22); }
         section { padding:88px 7%; }
         .section-head { max-width:760px; margin-bottom:38px; }
         .section-head h2 { font-size:clamp(38px,5vw,58px); line-height:1.02; margin:12px 0 16px; }
@@ -60,6 +86,9 @@
         .nsp-card { background:rgba(13,31,42,.92); border-top:5px solid var(--blue); padding:30px; border-radius:8px; }
         .nsp-brand { display:flex; align-items:center; gap:18px; }
         .nsp-brand img { width:170px; max-width:32%; object-fit:contain; }
+        .nsp-logo-gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:24px 0 30px; }
+        .nsp-logo-item { min-height:150px; display:grid; place-items:center; padding:18px; border:1px solid rgba(255,255,255,.12); border-radius:8px; background:rgba(255,255,255,.95); }
+        .nsp-logo-item img { width:100%; max-height:120px; object-fit:contain; }
         .nsp-card h3 { margin:0 0 8px; }
         .nsp-issues { margin-top:22px; padding:28px; background:rgba(13,31,42,.92); border:1px solid rgba(255,255,255,.12); border-left:5px solid #14b8a6; border-radius:8px; }
         .nsp-issues h3 { margin:0 0 18px; color:#46d6bd; }
@@ -100,10 +129,33 @@
         .live-project h3 { font-size:clamp(28px,4vw,44px); margin:10px 0 8px; }
         .live-project p { color:#bac7d8; max-width:650px; }
         .live-project-link { display:inline-flex; align-items:center; gap:9px; margin-top:12px; padding:12px 16px; border-radius:6px; background:#46d6bd; color:#07141b; font-weight:800; }
+        .institutions-strip { overflow:hidden; padding:72px 0 78px; background:rgba(255,255,255,.035); border-top:1px solid rgba(103,232,249,.16); }
+        .institutions-strip .section-head { margin:0 auto 34px; padding:0 7%; text-align:center; }
+        .institutions-strip .section-head h2 { font-size:clamp(32px,4.2vw,54px); }
+        .institutions-strip .section-head p { max-width:760px; margin:0 auto; }
+        .institution-track-window { overflow:hidden; }
+        .institution-track { display:flex; align-items:center; width:max-content; animation:institutionTicker 32s linear infinite; }
+        .institution-group { display:flex; align-items:center; flex-shrink:0; }
+        .institution-logo { width:150px; height:150px; margin:0 26px; display:grid; place-items:center; }
+        .institution-logo img { width:100%; height:100%; object-fit:contain; background:transparent; filter:drop-shadow(0 10px 18px rgba(0,0,0,.25)); }
+        .institutions-strip:hover .institution-track { animation-play-state:paused; }
+        @keyframes institutionTicker { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+        @media (prefers-reduced-motion:reduce) {
+            .services-ticker-track { animation:none; width:100%; overflow-x:auto; }
+            .services-ticker-group[aria-hidden="true"] { display:none; }
+            .institution-track { animation:none; width:100%; overflow-x:auto; }
+            .institution-track .institution-group[aria-hidden="true"] { display:none; }
+        }
         @media (max-width:980px) { .hero,.offer-wrap { grid-template-columns:1fr; text-align:center; } .hero-copy p { margin-inline:auto; } .hero-actions { justify-content:center; } .hero-mark img { width:min(360px,70vw); } .price-grid { grid-template-columns:repeat(2,1fr); } .domain-grid { grid-template-columns:repeat(2,1fr); } .trust-grid { grid-template-columns:repeat(3,1fr); } }
         @media (max-width:980px) { .founder-panel { grid-template-columns:1fr; } }
+        @media (max-width:980px) {
+            .topbar { height:auto; min-height:78px; grid-template-columns:1fr; gap:8px 12px; padding:10px 16px; }
+            .quick-nav { grid-column:1; overflow-x:auto; justify-content:flex-start; gap:10mm; padding:4px 2px; }
+        }
         @media (max-width:620px) {
+            .quick-nav a { flex:0 0 auto; }
             .admissions-grid,.project-pricing { grid-template-columns:1fr; }
+            .nsp-logo-gallery { grid-template-columns:repeat(2,1fr); }
             .live-project { grid-template-columns:1fr; gap:20px; padding:20px; text-align:center; }
             .live-project-logo { max-height:180px; }
             .founder-panel { grid-template-columns:1fr; padding:26px 20px; }
@@ -133,14 +185,42 @@
         }
     </style>
 </head>
-<body>
+<body id="top">
     <header class="topbar">
         <a class="brand" href="ar-techverse.html" aria-label="AR TechVerse home">
             <img src="AR TechVerse.jpg" alt="AR TechVerse logo">
             <strong>AR TechVerse</strong>
         </a>
-        <a class="back-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Portfolio</a>
+        <nav class="quick-nav" aria-label="Quick navigation">
+            <a href="#top"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#services"><i class="fa-solid fa-layer-group"></i> Services</a>
+            <a href="#nsp"><i class="fa-solid fa-award"></i> Scholarship</a>
+            <a href="#projects"><i class="fa-solid fa-folder-open"></i> Projects</a>
+            <a href="#contact"><i class="fa-solid fa-phone"></i> Contact</a>
+            <a class="portfolio-nav" href="index.html"><i class="fa-solid fa-arrow-left"></i> Portfolio</a>
+        </nav>
     </header>
+
+    <div class="services-ticker" aria-label="AR TechVerse services">
+        <div class="services-ticker-track">
+            <div class="services-ticker-group">
+                <span class="ticker-item"><i class="fa-solid fa-file-powerpoint"></i> PPT</span><span class="ticker-separator">◆</span>
+                <span class="ticker-item"><i class="fa-solid fa-file-lines"></i> Reports &amp; Assignments</span><span class="ticker-separator">◆</span>
+                <span class="ticker-item"><i class="fa-solid fa-graduation-cap"></i> NSP Support</span><span class="ticker-separator">◆</span>
+                <span class="ticker-item"><i class="fa-solid fa-user-graduate"></i> UG / PG Admissions</span><span class="ticker-separator">◆</span>
+                <span class="ticker-item"><i class="fa-solid fa-code"></i> Tech Projects</span><span class="ticker-separator">◆</span>
+                <span class="ticker-item"><i class="fa-solid fa-headset"></i> Academic Support</span><span class="ticker-separator">◆</span>
+            </div>
+            <div class="services-ticker-group" aria-hidden="true">
+                <span class="ticker-item"><i class="fa-solid fa-file-powerpoint"></i> PPT</span><span class="ticker-separator">◆</span>
+                <span class="ticker-item"><i class="fa-solid fa-file-lines"></i> Reports &amp; Assignments</span><span class="ticker-separator">◆</span>
+                <span class="ticker-item"><i class="fa-solid fa-graduation-cap"></i> NSP Support</span><span class="ticker-separator">◆</span>
+                <span class="ticker-item"><i class="fa-solid fa-user-graduate"></i> UG / PG Admissions</span><span class="ticker-separator">◆</span>
+                <span class="ticker-item"><i class="fa-solid fa-code"></i> Tech Projects</span><span class="ticker-separator">◆</span>
+                <span class="ticker-item"><i class="fa-solid fa-headset"></i> Academic Support</span><span class="ticker-separator">◆</span>
+            </div>
+        </div>
+    </div>
 
     <main>
         <section class="hero">
@@ -153,31 +233,47 @@
                     <a class="btn btn-primary" href="#services">Explore Services <i class="fa-solid fa-arrow-down"></i></a>
                     <a class="btn btn-outline" href="#contact"><i class="fa-solid fa-phone"></i> Contact Us</a>
                 </div>
+                <div class="hero-highlights" aria-label="AR TechVerse highlights">
+                    <span class="hero-highlight"><i class="fa-solid fa-users"></i><strong>200+</strong> Students Connected</span>
+                    <span class="hero-highlight"><i class="fa-solid fa-building-columns"></i><strong>4+</strong> Universities</span>
+                    <div class="live-demo-card" aria-live="polite">
+                        <div class="live-demo-avatar" id="live-avatar">RS</div>
+                        <div class="live-demo-copy">
+                            <div class="live-demo-status">Live Connection</div>
+                                <div class="live-demo-text"><strong id="live-person">Rahul, Hamirpur</strong> connected with AR TechVerse for <span id="live-service">PPT support</span></div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="hero-mark"><img src="AR TechVerse.jpg" alt="AR TechVerse brand logo"></div>
         </section>
 
-        <section class="offer" id="offer">
-            <div class="offer-wrap">
-                <div class="offer-badge"><div><small>EXCLUSIVE OFFER</small><strong>10%</strong><small>OFF</small></div></div>
-                <div>
-                    <div class="eyebrow" style="color:white">Limited community reward</div>
-                    <h2>Follow. Subscribe. Save.</h2>
-                    <p style="font-size:18px">Follow AR TechVerse, subscribe to the YouTube channel and unlock 10% OFF on every service.</p>
-                    <ul>
-                        <li><i class="fa-brands fa-instagram"></i> Follow AR TechVerse</li>
-                        <li><i class="fa-brands fa-youtube"></i> Subscribe to the channel</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Show proof and receive 10% OFF</li>
-                    </ul>
+        <div class="services-ticker" aria-label="AR TechVerse services">
+            <div class="services-ticker-track">
+                <div class="services-ticker-group">
+                    <span class="ticker-item"><i class="fa-solid fa-file-powerpoint"></i> PPT</span><span class="ticker-separator">◆</span>
+                    <span class="ticker-item"><i class="fa-solid fa-file-lines"></i> Reports &amp; Assignments</span><span class="ticker-separator">◆</span>
+                    <span class="ticker-item"><i class="fa-solid fa-graduation-cap"></i> NSP Support</span><span class="ticker-separator">◆</span>
+                    <span class="ticker-item"><i class="fa-solid fa-user-graduate"></i> UG / PG Admissions</span><span class="ticker-separator">◆</span>
+                    <span class="ticker-item"><i class="fa-solid fa-code"></i> Tech Projects</span><span class="ticker-separator">◆</span>
+                    <span class="ticker-item"><i class="fa-solid fa-headset"></i> Academic Support</span><span class="ticker-separator">◆</span>
+                </div>
+                <div class="services-ticker-group" aria-hidden="true">
+                    <span class="ticker-item"><i class="fa-solid fa-file-powerpoint"></i> PPT</span><span class="ticker-separator">◆</span>
+                    <span class="ticker-item"><i class="fa-solid fa-file-lines"></i> Reports &amp; Assignments</span><span class="ticker-separator">◆</span>
+                    <span class="ticker-item"><i class="fa-solid fa-graduation-cap"></i> NSP Support</span><span class="ticker-separator">◆</span>
+                    <span class="ticker-item"><i class="fa-solid fa-user-graduate"></i> UG / PG Admissions</span><span class="ticker-separator">◆</span>
+                    <span class="ticker-item"><i class="fa-solid fa-code"></i> Tech Projects</span><span class="ticker-separator">◆</span>
+                    <span class="ticker-item"><i class="fa-solid fa-headset"></i> Academic Support</span><span class="ticker-separator">◆</span>
                 </div>
             </div>
-        </section>
+        </div>
 
         <section class="services" id="services">
             <div class="section-head">
                 <div class="eyebrow" style="color:#1769ff">Academic support</div>
-                <h2>Professional work. Student-friendly prices.</h2>
-                <p>Creative academic documents delivered with structure, clarity and on-time support.</p>
+                <h2>Academic work that looks professional, not stressful.</h2>
+                <p>Clear, structured and polished presentations, reports and assignments—with student-friendly pricing and dependable delivery.</p>
             </div>
             <div class="price-grid">
                 <article class="price-card">
@@ -201,10 +297,16 @@
         <section class="nsp" id="nsp">
             <div class="section-head">
                 <div class="eyebrow" style="color:#1769ff">National Scholarship Portal</div>
-                <h2>Scholarship application support.</h2>
-                <p>Full process support for NSP registration and renewal.</p>
+                <h2>Your scholarship journey, simplified.</h2>
+                <p>End-to-end NSP registration, renewal and issue support—without the confusion.</p>
             </div>
             <div class="nsp-brand" style="margin-bottom:24px"><img src="NSP logo.png" alt="National Scholarship Portal logo"><p>Official scholarship process guidance and application support.</p></div>
+            <div class="nsp-logo-gallery" aria-label="National Scholarship Portal logos">
+                <div class="nsp-logo-item"><img src="nsp-assets/nsp-portal.png" alt="National Scholarship Portal"></div>
+                <div class="nsp-logo-item"><img src="nsp-assets/national-scholarship-pg.png" alt="National Scholarship for Post Graduate Studies"></div>
+                <div class="nsp-logo-item"><img src="nsp-assets/nsp-logo.png" alt="NSP"></div>
+                <div class="nsp-logo-item"><img src="nsp-assets/national-scholarship-portal.png" alt="National Scholarship Portal"></div>
+            </div>
             <div class="nsp-grid">
                 <article class="nsp-card"><h3>New Registration</h3><div class="nsp-price">₹500</div><p>Complete support for new NSP registration.</p></article>
                 <article class="nsp-card"><h3>Renewal Application</h3><div class="nsp-price">₹250</div><p>Fast, reliable assistance for NSP renewal.</p></article>
@@ -225,7 +327,7 @@
         </section>
 
         <section class="admissions" id="admissions" style="background:rgba(255,255,255,.025)">
-            <div class="section-head"><div class="eyebrow">UG / PG Admissions</div><h2>Build your future with the right guidance.</h2><p>Admission support for undergraduate and postgraduate courses with scholarship and career planning assistance.</p></div>
+            <div class="section-head"><div class="eyebrow">UG / PG Admissions</div><h2>Choose the right course. Step confidently into your future.</h2><p>Personalised admission, course-selection and career guidance for undergraduate and postgraduate students.</p></div>
             <div class="admissions-grid">
                 <article style="border:1px solid rgba(255,255,255,.12);background:rgba(13,31,42,.92);border-radius:8px;padding:28px"><i class="fa-solid fa-user-graduate" style="font-size:28px;color:#14b8a6"></i><h3>UG Admissions</h3><p style="color:#b5c3d1">Course selection, application support and college guidance for undergraduate students.</p></article>
                 <article style="border:1px solid rgba(255,255,255,.12);background:rgba(13,31,42,.92);border-radius:8px;padding:28px"><i class="fa-solid fa-building-columns" style="font-size:28px;color:#14b8a6"></i><h3>PG Admissions</h3><p style="color:#b5c3d1">Postgraduate admission guidance, documentation support and next-step planning.</p></article>
@@ -237,8 +339,8 @@
         <section class="projects" id="projects">
             <div class="section-head">
                 <div class="eyebrow">Projects</div>
-                <h2>Computer Science projects across domains.</h2>
-                <p>Choose a domain or tell us your idea. We help bring it to life.</p>
+                <h2>From your idea to a project you can be proud of.</h2>
+                <p>Explore a domain or share your concept—we will help you plan, build and present it with confidence.</p>
             </div>
             <div class="domain-grid">
                 <article class="domain"><h3>Web Development</h3><ul><li>Web Development</li><li>Full Stack</li></ul></article>
@@ -265,7 +367,8 @@
         <section class="trust">
             <div class="section-head">
                 <div class="eyebrow" style="color:#1769ff">Why AR TechVerse</div>
-                <h2>Service you can rely on.</h2>
+                <h2>Student-first support. Professional standards.</h2>
+                <p>Every service is built around quality, clarity and your success.</p>
             </div>
             <div class="trust-grid">
                 <div class="benefit"><i class="fa-solid fa-award"></i><span>Quality Work</span></div>
@@ -281,7 +384,7 @@
                 <div>
                     <div class="eyebrow">Founder &amp; Service Provider</div>
                     <h2>Er. Aman Kumar Ranout</h2>
-                    <p class="founder-role">Data Scientist • AR TechVerse</p>
+                    <p class="founder-role">Founder • Data Scientist • AR TechVerse</p>
                     <p style="color:#b5c3d1;max-width:560px">Your Success is Our Priority. Practical academic, technology and career support for students and businesses.</p>
                     <div class="contact-grid">
                         <a class="contact-pill" href="mailto:amanranout53@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
@@ -295,15 +398,66 @@
                     </div>
                 </div>
                 <div class="founder-stats">
-                    <div class="founder-stat"><strong>4+</strong><span>Universities</span></div>
-                    <div class="founder-stat"><strong>5+</strong><span>Institutions</span></div>
+                    <div class="founder-stat"><strong>7+</strong><span>Universities</span></div>
+                    <div class="founder-stat"><strong>10+</strong><span>Institutions</span></div>
                     <div class="founder-stat"><strong>3+</strong><span>Schools</span></div>
                     <div class="founder-stat"><strong>3+</strong><span>Years Experience</span></div>
                     <div class="founder-stat"><strong>200+</strong><span>Students Connected</span></div>
                 </div>
             </div>
         </section>
+
+        <section class="institutions-strip" aria-labelledby="institutions-heading">
+            <div class="section-head">
+                <h2 id="institutions-heading" style="margin-bottom:14px">A Network of Future Innovators</h2>
+                <p>Students from leading universities and colleges connected with AR TechVerse.</p>
+            </div>
+            <div class="institution-track-window">
+                <div class="institution-track">
+                    <div class="institution-group">
+                        <div class="institution-logo"><img src="institutions/hmcapes-new.png" alt="HM CAPES"></div>
+                        <div class="institution-logo"><img src="institutions/ck-college-new.png" alt="CK College"></div>
+                        <div class="institution-logo"><img src="institutions/sbbsu-new.png" alt="Sant Baba Bhag Singh University"></div>
+                        <div class="institution-logo"><img src="institutions/rmt-new.png" alt="RMT University"></div>
+                        <div class="institution-logo"><img src="institutions/career-point-new.png" alt="Career Point University Hamirpur"></div>
+                        <div class="institution-logo"><img src="institutions/iet-ropar-new.png" alt="IET Ropar"></div>
+                        <div class="institution-logo"><img src="institutions/universal-group-new.png" alt="Universal Group of Institutions"></div>
+                        <div class="institution-logo"><img src="institutions/shaheed-udham-singh-new.png" alt="Shaheed Udham Singh College of Technology"></div>
+                    </div>
+                    <div class="institution-group" aria-hidden="true">
+                        <div class="institution-logo"><img src="institutions/hmcapes-new.png" alt=""></div>
+                        <div class="institution-logo"><img src="institutions/ck-college-new.png" alt=""></div>
+                        <div class="institution-logo"><img src="institutions/sbbsu-new.png" alt=""></div>
+                        <div class="institution-logo"><img src="institutions/rmt-new.png" alt=""></div>
+                        <div class="institution-logo"><img src="institutions/career-point-new.png" alt=""></div>
+                        <div class="institution-logo"><img src="institutions/iet-ropar-new.png" alt=""></div>
+                        <div class="institution-logo"><img src="institutions/universal-group-new.png" alt=""></div>
+                        <div class="institution-logo"><img src="institutions/shaheed-udham-singh-new.png" alt=""></div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
-    <footer>&copy; 2026 AR TechVerse. Technology with purpose.</footer>
+    <footer>&copy; 2027 AR TechVerse. Technology with purpose.</footer>
+    <script>
+        const liveConnections = [
+            { name: "Rahul", city: "Hamirpur", initials: "RH", service: "PPT support" },
+            { name: "Simran", city: "Una", initials: "SU", service: "report writing" },
+            { name: "Neha", city: "Jalandhar", initials: "NJ", service: "project guidance" },
+            { name: "Karan", city: "Chandigarh", initials: "KC", service: "NSP assistance" },
+            { name: "Priya", city: "Kapurthala", initials: "PK", service: "admission support" }
+        ];
+        const livePerson = document.getElementById("live-person");
+        const liveService = document.getElementById("live-service");
+        const liveAvatar = document.getElementById("live-avatar");
+        let liveIndex = 0;
+        setInterval(() => {
+            liveIndex = (liveIndex + 1) % liveConnections.length;
+            const connection = liveConnections[liveIndex];
+            livePerson.textContent = `${connection.name}, ${connection.city}`;
+            liveService.textContent = connection.service;
+            liveAvatar.textContent = connection.initials;
+        }, 30000);
+    </script>
 </body>
 </html>
