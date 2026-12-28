@@ -150,24 +150,30 @@
         @media (max-width:980px) { .founder-panel { grid-template-columns:1fr; } }
         @media (max-width:980px) {
             .topbar { height:auto; min-height:78px; grid-template-columns:1fr; gap:8px 12px; padding:10px 16px; }
-            .quick-nav { grid-column:1; overflow-x:auto; justify-content:flex-start; gap:10mm; padding:4px 2px; }
+            .quick-nav { grid-column:1; overflow-x:auto; justify-content:flex-start; gap:8px; padding:4px 2px; scrollbar-width:none; }
+            .quick-nav::-webkit-scrollbar { display:none; }
         }
         @media (max-width:620px) {
-            .quick-nav a { flex:0 0 auto; }
+            .topbar { height:auto; min-height:68px; align-items:center; }
+            .quick-nav { width:100%; gap:7px; margin:0; padding:2px 0 5px; }
+            .quick-nav a { flex:0 0 auto; min-height:34px; padding:7px 10px; font-size:12px; font-weight:800; }
             .admissions-grid,.project-pricing { grid-template-columns:1fr; }
             .nsp-logo-gallery { grid-template-columns:repeat(2,1fr); }
             .live-project { grid-template-columns:1fr; gap:20px; padding:20px; text-align:center; }
             .live-project-logo { max-height:180px; }
             .founder-panel { grid-template-columns:1fr; padding:26px 20px; }
             .founder-stats { grid-template-columns:repeat(2,1fr); }
-            .topbar { height:68px; padding:0 16px; }
             .brand strong { font-size:15px; }
             .brand img { width:40px; height:40px; }
             .back-link { font-size:11px; padding:8px 10px; }
             .hero { grid-template-columns:1fr; padding:55px 22px; gap:45px; text-align:center; }
             .hero-copy p { margin-inline:auto; }
             .hero-actions { justify-content:center; }
-            h1 { letter-spacing:-2px; }
+            h1 { font-size:42px; letter-spacing:-2px; }
+            .hero-highlights { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+            .hero-highlight { width:100%; justify-content:center; padding:9px 8px; font-size:12px; text-align:left; }
+            .live-demo-card { grid-column:1 / -1; width:100%; min-width:0; max-width:100%; text-align:left; }
+            .hero-mark img { width:min(300px,78vw); }
             section { padding:70px 22px; }
             .offer { margin:12px 16px; padding:24px 18px; }
             .offer-wrap { grid-template-columns:1fr; gap:18px; text-align:center; }
